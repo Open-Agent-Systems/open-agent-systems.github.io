@@ -7,7 +7,7 @@ from scene import scene_art, icon, MAP_POSITIONS, HERO_POSITIONS, HERO_HEIGHT, H
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs'
-ASSET_VERSIONS = {name: hashlib.sha256((OUT / 'assets' / name).read_bytes()).hexdigest()[:12] for name in ['site.css', 'site.js']}
+ASSET_VERSIONS = {name: hashlib.sha256((OUT / 'assets' / name).read_bytes()).hexdigest()[:12] for name in ['site.css', 'site.js', 'oas-wordmark-symbol.svg', 'oas-banner.jpg']}
 BASE = 'https://open-agent-systems.github.io'
 ORG = 'https://github.com/Open-Agent-Systems'
 ISSUES = ORG + '/.github/issues'
@@ -28,15 +28,25 @@ for d in items:
 
     areas = ''.join(f'<div><dt>{esc(a[0])}</dt><dd>{esc(a[1])}</dd></div>' for a in d['areas'])
     principles = ''.join(f'<li><strong>{esc(a[0])}</strong><span>{esc(a[1])}</span></li>' for a in d['principles'])
-    steps = ''.join(f'<button type="button" class="direction-choice" aria-pressed="{str(i==0).lower()}" aria-controls="direction-description" data-description="{esc(a[1])}"><span>0{i+1}</span><strong>{esc(a[0])}</strong><span aria-hidden="true">↗</span></button>' for i,a in enumerate(d['steps']))
+    steps = ''.join(f'<button type="button" class="direction-choice" aria-pressed="{str(i==0).lower()}" aria-controls="direction-description" data-description="{esc(a[1])}"><span>0{i+1}</span><strong>{esc(a[0])}</strong><span aria-hidden="true">→</span></button>' for i,a in enumerate(d['steps']))
     eco = d['ecosystemView']
     coords = HERO_POSITIONS
     mode_buttons = ''.join(f'<button type="button" class="eco-mode" data-mode="{i}" aria-pressed="{str(i==0).lower()}" aria-controls="eco-stage eco-summary">{esc(m[0])}</button>' for i,m in enumerate(eco['modes']))
     eco_nodes = ''.join(f'<button type="button" class="eco-node" data-eco-node="{i}" style="--nx:{coords[i][0]}%;--ny:{coords[i][1]}%" aria-pressed="{str(i==0).lower()}" aria-controls="eco-detail"><span class="eco-number">0{i+1}</span><strong>{esc(n[0])}</strong><span class="eco-dot" aria-hidden="true"></span></button>' for i,n in enumerate(eco['nodes']))
     eco_data = esc(json.dumps(eco,ensure_ascii=False))
     fallback = ''.join(f'<p>{esc(n[0])}: {esc(n[1])}</p>' for n in eco['nodes'])
-    hero_decks = scene_art(hero=True)
-    ecosystem = f'''<div class="ecosystem eco-panel" data-eco="{eco_data}"><div class="ecosystem-heading"><span>{esc(eco['title'])}</span><span class="diagram-code">OAS / OPEN SYSTEMS</span></div><div class="eco-modes" aria-label="{esc(eco['title'])}">{mode_buttons}</div><h2 class="scene-title">{esc(eco["sceneTitles"][0])}</h2><p class="eco-apps">{esc(eco['apps'])}</p><div id="eco-stage" class="eco-stage" data-node-offset="{HERO_NODE_OFFSET}"><svg class="iso-hero" viewBox="0 0 600 {HERO_HEIGHT}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">{hero_decks}</svg><svg class="eco-wires" viewBox="0 0 600 {HERO_HEIGHT}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="eco-links"></g></svg><div class="eco-core"><strong>OAS</strong><span>{esc(eco['modes'][0][1])}</span><small class="eco-progress">01 / 06</small></div>{eco_nodes}</div><div class="iso-level-key">{''.join(f'<span>0{i+1} / {esc(label)}</span>' for i,label in enumerate(d['iso']['heroLayers']))}</div><div class="eco-governance"><strong>{esc(eco['governance'])}</strong><span>{esc(eco['guards'])}</span></div><p id="eco-summary">{esc(eco['modes'][0][2])}</p><div class="eco-toolbar"><span>{esc(eco['note'])}</span><button class="eco-toggle" type="button" hidden>{esc(eco['play'])}</button></div><p id="eco-detail">{esc(eco['nodes'][0][1])}</p><noscript>{fallback}</noscript></div>'''
+    hero_decks = scene_art(hero=True).replace('/assets/oas-wordmark-symbol.svg', '/assets/oas-wordmark-symbol.svg?v=' + ASSET_VERSIONS['oas-wordmark-symbol.svg'])
+    ecosystem = f'''<div class="ecosystem eco-panel" data-eco="{eco_data}" role="group" aria-label="{esc(eco['title'])}">
+  <div class="eco-modes">{mode_buttons}<button class="eco-toggle" type="button" hidden>{esc(eco['play'])}</button></div>
+  <div id="eco-stage" class="eco-stage" data-node-offset="{HERO_NODE_OFFSET}">
+    <svg class="eco-wires" viewBox="0 0 600 {HERO_HEIGHT}" aria-hidden="true"><g class="eco-links"></g></svg>
+    <svg class="iso-hero" viewBox="0 0 600 {HERO_HEIGHT}" aria-hidden="true">{hero_decks}</svg>
+    {eco_nodes}
+  </div>
+  <div class="eco-caption"><span class="eco-progress"></span><p id="eco-detail">{esc(eco['nodes'][0][1])}</p></div>
+  <p id="eco-summary" class="sr-only">{esc(eco['modes'][0][2])}</p>
+  <noscript>{fallback}</noscript>
+</div>'''
 
     labels = d['explorerLabels']
     insights = []
@@ -58,34 +68,42 @@ for d in items:
         return f'<div class="matrix-band"><h3>{esc(label)}</h3><div class="matrix-items">'+''.join(capability(i) for i in ids)+'</div></div>'
     matrix = band(ml[0],[7]) + band(ml[1],[0,1,2]) + band(ml[2],[3,4]) + band(ml[3],[5,6])
     layers = f'''<div class="system-outcome"><span class="system-eyebrow">{esc(st['outcome'])}</span><div>{apps}</div></div><div class="iso-explorer"><div class="architecture-matrix">{matrix}</div><aside class="capability-inspector" aria-label="{esc(d['iso']['detailTitle'])}"><div class="inspector-welcome">{icon("agent", "inspector-icon")}<h3>{esc(d['iso']['detailTitle'])}</h3><p>{esc(d['iso']['detailText'])}</p></div>{''.join(insights)}</aside></div><div class="system-base"><strong>{esc(st['base'])}</strong><div>{base_items}</div></div><div class="system-environments"><span>{esc(st['deployment'])}</span><div>{environments}</div></div>'''
-    journeys = ''.join(f'<button type="button" class="journey-choice" aria-pressed="false" aria-controls="journey-description" data-domains="{",".join(map(str,j[1]))}" data-steps="{esc(json.dumps(d["journeySteps"][i],ensure_ascii=False))}" data-description="{esc(j[2])}"><span>0{i+1}</span>{esc(j[0])}<span aria-hidden="true">↗</span></button>' for i,j in enumerate(d['journeys']))
+    journeys = ''.join(f'<button type="button" class="journey-choice" aria-pressed="false" aria-controls="journey-description" data-domains="{",".join(map(str,j[1]))}" data-steps="{esc(json.dumps(d["journeySteps"][i],ensure_ascii=False))}" data-description="{esc(j[2])}"><span>0{i+1}</span>{esc(j[0])}<span aria-hidden="true">→</span></button>' for i,j in enumerate(d['journeys']))
     community = ''.join(f'<span>{esc(label)}</span>' for label in d['architectureCommunityItems'])
-    architecture = f'<section id="architecture" class="architecture"><div class="architecture-head"><div><p class="label">{d["architectureLabel"]}</p><h2>{d["architectureTitle"]}</h2></div><p>{d["architectureIntro"]}</p></div><div class="journey-bar"><div class="journey-choices"><button type="button" class="overview-choice" aria-pressed="true">{esc(labels["overview"])}</button>{journeys}</div><p id="journey-description" aria-live="polite"></p></div><div class="journey-stepper" data-prev="{esc(ml[4])}" data-next="{esc(ml[5])}" data-label="{esc(ml[6])}" aria-label="{esc(d["journeyLabel"])}"></div><div class="explorer-toolbar"><span>{esc(labels["hint"])}</span><button type="button" class="explorer-reset">{esc(labels["reset"])}</button></div><div class="architecture-map">{layers}</div><p class="system-principle">{esc(st["relation"])}</p><div class="architecture-caption"><p>{d["architectureNote"]}</p><a href="/assets/architecture.{d["lang"]}.svg" download>{d["architectureDownload"]} ↓</a></div><noscript>{"".join("<p>"+esc(j[0])+": "+esc(j[2])+"</p>" for j in d["journeys"])}</noscript></section>'
+    architecture = f'<section id="architecture" class="architecture"><div class="architecture-head"><div><p class="label">{d["architectureLabel"]}</p><h2>{d["architectureTitle"]}</h2></div><p>{d["architectureIntro"]}</p></div><div class="journey-bar"><div class="journey-choices"><button type="button" class="overview-choice" aria-pressed="true">{esc(labels["overview"])}</button>{journeys}</div><p id="journey-description" hidden aria-live="polite"></p></div><div hidden class="journey-stepper" data-prev="{esc(ml[4])}" data-next="{esc(ml[5])}" data-label="{esc(ml[6])}" aria-label="{esc(d["journeyLabel"])}"></div><div class="explorer-toolbar"><span>{esc(labels["hint"])}</span><button type="button" class="explorer-reset">{esc(labels["reset"])}</button></div><div class="architecture-map">{layers}</div><p class="system-principle">{esc(st["relation"])}</p><div class="architecture-caption"><p>{d["architectureNote"]}</p><a href="/assets/architecture.{d["lang"]}.svg" download>{d["architectureDownload"]} ↓</a></div><noscript>{"".join("<p>"+esc(j[0])+": "+esc(j[2])+"</p>" for j in d["journeys"])}</noscript></section>'
     page = f'''<!doctype html>
 <html lang="{d['lang']}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(d['title'])}</title><meta name="description" content="{esc(d['description'])}">
-<meta name="theme-color" content="#fafafa"><link rel="canonical" href="{BASE}{d['path']}">
+<meta name="theme-color" content="#06152d"><link rel="canonical" href="{BASE}{d['path']}">
 {links}<link rel="alternate" hreflang="x-default" href="{BASE}/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Open Agent Systems">
 <meta property="og:title" content="{esc(d['title'])}"><meta property="og:description" content="{esc(d['description'])}">
-<meta property="og:url" content="{BASE}{d['path']}"><meta property="og:image" content="{BASE}/assets/oas-banner.jpg">
+<meta property="og:url" content="{BASE}{d['path']}"><meta property="og:image" content="{BASE}/assets/oas-banner.jpg?v={ASSET_VERSIONS['oas-banner.jpg']}">
 <meta name="twitter:card" content="summary_large_image">
 <script src="/assets/site.js?v={ASSET_VERSIONS["site.js"]}" defer></script>
-<link rel="icon" href="/assets/oas-avatar.jpg" type="image/jpeg"><link rel="stylesheet" href="/assets/site.css?v={ASSET_VERSIONS["site.css"]}">
+<link rel="icon" href="/assets/oas-wordmark-symbol.svg?v={ASSET_VERSIONS['oas-wordmark-symbol.svg']}" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={ASSET_VERSIONS["site.css"]}">
 </head>
 <body>
 <a class="skip" href="#main">{d['skip']}</a>
-<header class="site-header wrap">
-<a class="brand" href="{d['path']}" aria-label="Open Agent Systems"><img src="/assets/oas-wordmark-symbol.svg" width="55" height="36" alt=""><span>Open Agent Systems</span></a>
+<div class="nav-surface"><header class="site-header wrap">
+<a class="brand" href="{d['path']}" aria-label="Open Agent Systems"><img src="/assets/oas-wordmark-symbol.svg?v={ASSET_VERSIONS['oas-wordmark-symbol.svg']}" width="42" height="42" alt=""><span>Open Agent Systems</span></a>
 <button class="menu-toggle" data-open-label="{menu_label}" data-close-label="{close_menu_label}" type="button" aria-expanded="false" aria-controls="header-menu" hidden><span>{menu_label}</span><span class="menu-mark" aria-hidden="true"></span></button>
 <div class="header-menu" id="header-menu"><nav class="header-nav" aria-label="Site">{nav}</nav><div class="header-actions"><nav class="languages" aria-label="{esc(d['language'])}">{languages}</nav><a class="header-github" href="{ORG}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.28-5.11-1.24-5.11-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.26-5.12 5.54.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg><span>GitHub</span></a></div></div>
-</header>
-<main id="main" class="wrap">
-<section class="intro">
-<div class="intro-heading"><p class="label">{d['heroKicker']}</p><h1>{d['headline']}</h1><div class="intro-text"><p>{d['intro']}</p><p>{d['introMore']}</p><div class="links"><a href="{ORG}">{d['github']} <span aria-hidden="true">↗</span></a><a href="#vision">{d['visionLabel']} <span aria-hidden="true">↓</span></a></div></div></div>{ecosystem}
-</section>
+</header></div>
+<main id="main">
+<section class="intro"><div class="wrap hero-layout">
+<div class="intro-heading">
+  <p class="label">{esc(d['heroKicker'])}</p>
+  <h1>{d['headline']}</h1>
+  <p class="intro-text">{esc(d['intro'])}</p>
+  <div class="links"><a href="#architecture">{esc(d['explore'])} <span aria-hidden="true">↓</span></a><a href="{ORG}">{esc(d['github'])} <span aria-hidden="true">↗</span></a></div>
+  <p class="release">{esc(d['introMore'])}</p>
+</div>
+{ecosystem}
+</div></section>
+<div class="wrap">
 <section id="vision" class="vision"><p class="label">{d['visionLabel']}</p><h2>{d['visionTitle']}</h2><p>{d['visionText']}</p></section>
 {architecture}
 <section id="about" class="section"><h2>{d['aboutTitle']}</h2><div class="section-body"><p>{d['aboutText']}</p><dl class="areas">{areas}</dl></div></section>
@@ -93,8 +111,8 @@ for d in items:
 <div class="direction-explorer"><div class="direction-choices" aria-label="{esc(d['diagramTitle'])}">{steps}</div><div class="direction-panel"><p class="label">{d['directionHint']}</p><h3 id="direction-title">{esc(d['steps'][0][0])}</h3><p id="direction-description" aria-live="polite">{esc(d['steps'][0][1])}</p><p class="direction-feedback">{d['feedbackLoop']}</p></div></div><p class="direction-disclaimer">{d['directionNote']}</p><noscript><ol>{"".join("<li><strong>"+esc(a[0])+"</strong><p>"+esc(a[1])+"</p></li>" for a in d['steps'])}</ol></noscript>
 </section>
 <section class="section"><h2>{d['principlesTitle']}</h2><div class="section-body"><ul class="principles">{principles}</ul></div></section>
-<section id="participate" class="section"><h2>{d['joinTitle']}</h2><div class="section-body"><p>{d['joinText']}</p><p class="muted">{d['joinNote']}</p><a class="issue-link" href="{ISSUES}">{d['joinButton']} <span aria-hidden="true">↗</span></a></div></section>
-</main>
+<section id="participate" class="section"><h2>{d['joinTitle']}</h2><div class="section-body"><p>{d['joinText']}</p><p class="muted">{d['joinNote']}</p><a class="issue-link" href="{ISSUES}/new">{d['joinButton']} <span aria-hidden="true">↗</span></a></div></section>
+</div></main>
 <footer class="site-footer wrap"><div><strong>Open Agent Systems</strong><p>{d['footer']}</p></div><div class="footer-links"><a href="{ORG}/.github">{d['community']}</a><a href="{ORG}/open-agent-systems.github.io">{d['source']}</a></div></footer>
 </body></html>'''
     dest = OUT / d['path'].strip('/') / 'index.html'

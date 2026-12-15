@@ -1,8 +1,8 @@
 """Shared semantic artwork for the website and downloadable capability map."""
 MAP_POSITIONS = [(16,43),(48,43),(78,43),(32,77),(60,77),(52,12),(87,77),(15,12)]
-HERO_POSITIONS = [(16,25),(50,25),(84,25),(16,78),(50,78),(84,78)]
-HERO_HEIGHT = 360
-HERO_NODE_OFFSET = 28
+HERO_POSITIONS = [(15,36),(50,16),(85,36),(15,79),(50,96),(85,79)]
+HERO_HEIGHT = 456
+HERO_NODE_OFFSET = 38
 
 # A consistent 24-unit optical grid, shared by both interactive diagrams.
 ICONS = {
@@ -42,20 +42,35 @@ def scene_art(hero=False):
 
 
 def balanced_hero_art():
-    """Keep nodes circular, the center light, and relationship lines in one JS layer."""
+    """Draw a layered hub and six buttons on the same grid as the signal paths."""
     parts = ['''<defs>
-      <linearGradient id="node-surface" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#eff1f2"/></linearGradient>
-      <filter id="node-shadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#252729" flood-opacity=".08"/></filter>
+      <linearGradient id="face" x2="0.25" y2="1">
+        <stop stop-color="#205599"/><stop offset="1" stop-color="#0b1e45"/>
+      </linearGradient>
+      <linearGradient id="rim">
+        <stop stop-color="#1672f9"/><stop offset=".5" stop-color="#73f9ff"/><stop offset="1" stop-color="#1962f6"/>
+      </linearGradient>
+      <pattern id="mesh" width="56" height="28" patternUnits="userSpaceOnUse">
+        <path d="M0 0L56 28M56 0L0 28" fill="none" stroke="#4883cb" opacity=".25"/>
+      </pattern>
+      <radialGradient id="fade"><stop offset=".35" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+      <mask id="falloff"><rect width="600" height="456" fill="url(#fade)"/></mask>
     </defs>
-    <g class="hero-center">
-      <circle cx="300" cy="180" r="37" fill="#fafafa" stroke="#dadddf" stroke-width=".8"/>
-      <circle cx="300" cy="180" r="31" fill="#eceeef" stroke="#d0d5d8" stroke-width=".8"/>
-      <text x="300" y="185" text-anchor="middle" fill="#444b50" font-family="Arial,sans-serif" font-size="17" font-weight="500" letter-spacing="1.5">OAS</text>
-    </g>''']
+    <rect width="600" height="456" fill="url(#mesh)" mask="url(#falloff)"/>
+    <path fill="none" stroke="#346094" stroke-dasharray="4 8" d="M90 126 300 35 510 126V322L300 400 90 322Z"/>
+    <g class="hero-center" transform="translate(300 214)">''']
+    for offset in (40,20,0):
+        parts.append(f'''<g transform="translate(0 {offset})">
+          <path d="M-116 0v9l58 51H58l58-51V0L58 51H-58Z" fill="url(#rim)" opacity=".85"/>
+          <path d="M-116 0-58-51H58L116 0 58 51H-58Z" fill="url(#face)" stroke="#61dcff" stroke-width="1.4"/>
+          <path d="M-100 0-50-44H50L100 0 50 44H-50Z" fill="none" stroke="#438ed4"/>
+        </g>''')
+    parts.append('''<image href="/assets/oas-wordmark-symbol.svg" width="94" height="94"
+      transform="scale(1 .67) rotate(-23) translate(-47 -47)"/></g>''')
     for i, ((px,py),kind) in enumerate(zip(HERO_POSITIONS,['model','agent','tools','knowledge','sandbox','assets'])):
         x,y=px*6,py*HERO_HEIGHT/100-HERO_NODE_OFFSET
-        parts.append(f'''<g class="scene-object" data-object="{i}"><g class="balanced-node">
-          <circle class="node-face" cx="{x}" cy="{y}" r="24" fill="url(#node-surface)" stroke="#c7cdd1" stroke-width="1" filter="url(#node-shadow)"/>
+        parts.append(f'''<g class="scene-object" data-object="{i}">
+          <circle class="node-face" cx="{x}" cy="{y}" r="26" fill="url(#face)"/>
           {symbol(kind,x,y)}
-        </g></g>''')
+        </g>''')
     return ''.join(parts)

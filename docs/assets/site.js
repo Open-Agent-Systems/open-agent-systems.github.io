@@ -75,14 +75,13 @@ function resetArchitecture() {
   inspectDomain(null);
   journeys.forEach(button=>button.setAttribute('aria-pressed','false'));
   layers.forEach(layer=>layer.classList.remove('in-path'));
-  document.querySelectorAll('.iso-map-svg .scene-edge').forEach(edge=>edge.classList.remove('in-path'));
+
   stepper.hidden=true;
   document.getElementById('journey-description').hidden=true;
   document.querySelector('.overview-choice').setAttribute('aria-pressed','true');
 }
 document.querySelector('.explorer-reset')?.addEventListener('click',resetArchitecture);
 document.querySelector('.overview-choice')?.addEventListener('click',resetArchitecture);
-journeys[0]?.click();
 resetArchitecture();
 
 // Illustration only. No model calls or runtime telemetry.
@@ -96,11 +95,10 @@ if (ecoPanel) {
   const positions=nodes.map(node=>['--nx','--ny'].map(key=>parseFloat(node.style.getPropertyValue(key))));
   const bounds=ecoPanel.querySelector('.iso-hero').viewBox.baseVal;
   const nodeOffset=Number(ecoPanel.querySelector('.eco-stage').dataset.nodeOffset);
-  const layouts=[positions,positions,positions];
   let mode = 0, step = 0, playing = !motion.matches, visible = true, hover = null, focused = null, timer;
   let paths = [];
   function draw() {
-    const coords = layouts[mode];
+    const coords = positions;
     nodes.forEach((node,i) => {node.style.setProperty('--nx',`${coords[i][0]}%`);node.style.setProperty('--ny',`${coords[i][1]}%`);});
     const order = data.modes[mode][3];
     nodes.forEach((node,i)=>{node.style.order=mode===0?i:order.indexOf(i);node.querySelector('.eco-number').textContent='0'+(mode===0?i+1:order.indexOf(i)+1);});
@@ -110,15 +108,13 @@ if (ecoPanel) {
     paths = edges.map(([from,to])=>{
       const path = document.createElementNS('http://www.w3.org/2000/svg','path');
       const x1=coords[from][0]*bounds.width/100,y1=coords[from][1]*bounds.height/100-nodeOffset;
-      const x2=to===-1?300:coords[to][0]*bounds.width/100,y2=to===-1?180:coords[to][1]*bounds.height/100-nodeOffset,m=(x1+x2)/2;
+      const x2=to===-1?300:coords[to][0]*bounds.width/100,y2=to===-1?bounds.height/2:coords[to][1]*bounds.height/100-nodeOffset,m=(x1+x2)/2;
       path.setAttribute('d',`M${x1} ${y1} C${m} ${y1},${m} ${y2},${x2} ${y2}`);
       path.dataset.from=from; path.dataset.to=to;
       group.append(path);
       return path;
     });
     ecoPanel.dataset.view=mode;
-    ecoPanel.querySelector('.scene-title').textContent=data.sceneTitles[mode];
-    ecoPanel.querySelector('.eco-core span').textContent=data.modes[mode][1];
     ecoPanel.querySelector('#eco-summary').textContent=data.modes[mode][2];
     modes.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===mode)));
   }
@@ -128,11 +124,13 @@ if (ecoPanel) {
     nodes.forEach((node,i)=>{node.setAttribute('aria-pressed',String(i===id));node.classList.toggle('eco-highlight',i===highlighted);});
     paths.forEach(path=>path.classList.toggle('active',Number(path.dataset.from)===highlighted || Number(path.dataset.to)===highlighted));
     ecoPanel.querySelectorAll('.scene-object').forEach(object=>object.classList.toggle('is-selected',Number(object.dataset.object)===highlighted));
-    ecoPanel.querySelector('.eco-progress').textContent=`0${step+1} / 06`;
+    ecoPanel.querySelector('.eco-progress').textContent=`0${data.modes[mode][3].indexOf(highlighted)+1} / 06`;
     const detail=ecoPanel.querySelector('#eco-detail');
     detail.setAttribute('aria-live',playing?'off':'polite');
-    detail.textContent=data.nodes[id][1];
-    toggle.textContent=playing?data.pause:data.play;
+    detail.textContent=data.nodes[highlighted][1];
+    toggle.setAttribute('aria-label',playing?data.pause:data.play);
+    toggle.title=playing?data.pause:data.play;
+    toggle.textContent=playing?'Ⅱ':'▶';
     ecoPanel.classList.toggle('eco-playing',playing&&visible&&!document.hidden&&hover===null&&focused===null);
   }
   function schedule() {
@@ -142,7 +140,7 @@ if (ecoPanel) {
   modes.forEach((button,i)=>button.addEventListener('click',()=>{mode=i;step=0;hover=null;draw();schedule();}));
   nodes.forEach((node,i)=>{
     node.addEventListener('click',()=>{step=data.modes[mode][3].indexOf(i);playing=false;schedule();});
-    node.addEventListener('pointerenter',()=>{hover=i;schedule();});
+    node.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){hover=i;schedule();}});
     node.addEventListener('pointerleave',()=>{hover=null;schedule();});
     node.addEventListener('focus',()=>{focused=i;schedule();});
     node.addEventListener('blur',()=>{focused=null;schedule();});
@@ -160,7 +158,7 @@ const sectionLinks = [...document.querySelectorAll('.header-nav a')];
 const navSections = sectionLinks.map(link => document.querySelector(link.getAttribute('href')));
 let navFrame = false;
 function updateSectionNavigation() {
-  const threshold = document.querySelector('.site-header').getBoundingClientRect().bottom + 50;
+  const threshold = document.querySelector('.site-header').offsetHeight + 64;
   let active = -1;
   navSections.forEach((section, index) => { if (section.getBoundingClientRect().top <= threshold) active = index; });
   sectionLinks.forEach((link, index) => {
@@ -203,3 +201,10 @@ mobileNavigation.addEventListener('change', () => setMenuOpen(false));
 siteHeader.addEventListener('focusout', event => {
   if (siteHeader.classList.contains('menu-open') && !siteHeader.contains(event.relatedTarget)) setMenuOpen(false);
 });
+
+// Keep the current section when switching language.
+for (const link of document.querySelectorAll('.languages a')) {
+  link.addEventListener('click', () => {
+    link.hash = document.querySelector('.header-nav [aria-current]')?.hash || '';
+  });
+}

@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 56" fill="none" aria-hidden="true"><g stroke="#292b2c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="54" height="32" rx="7"/><path d="M58 20C69 20 66 8 79 8M58 36C69 36 66 48 79 48"/><path d="M58 28H79" stroke="#ad6048"/></g><g fill="#292b2c"><circle cx="81" cy="8" r="5"/><circle cx="81" cy="48" r="5"/></g><circle cx="81" cy="28" r="5" fill="#ad6048"/><text x="30" y="34.3" text-anchor="middle" fill="#292b2c" font-family="Arial,sans-serif" font-size="18" font-weight="750" letter-spacing="-.8">OAS</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Open Agent Systems">
+  <defs>
+    <linearGradient id="ocean" x1="0" y1="0" x2=".45" y2="1">
+      <stop stop-color="#73f7ff"/>
+      <stop offset=".53" stop-color="#36bcff"/>
+      <stop offset="1" stop-color="#4873ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="31" fill="#061933"/>
+  <path d="M93 35 68 21q-5-3-10 0L30 37q-5 3-5 9v36q0 6 5 9l28 16q5 3 10 0l25-14" fill="none" stroke="url(#ocean)" stroke-width="13" stroke-linecap="round"/>
+  <path d="m54 46 16 18-16 18m16-18h30" stroke="#f1faff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+  <g fill="#f1faff"><circle cx="54" cy="46" r="8"/><circle cx="54" cy="82" r="8"/></g>
+  <circle cx="101" cy="64" r="12" fill="#ff9856" stroke="#061933" stroke-width="4"/>
+</svg>

@@ -2,8 +2,8 @@
   "lang": "en",
   "path": "/",
   "name": "English",
-  "title": "Open Agent Systems — Open foundations for AI-native systems",
-  "description": "Open foundations connecting models, agents, tools, data and compute for AI systems that can run, be governed and evolve.",
+  "title": "Open Agent Systems · Open infrastructure for AI agents",
+  "description": "Explore an open approach to running AI agents in your own environment, from tool access and orchestration to verified results.",
   "skip": "Skip to content",
   "nav": [
     "Vision",
@@ -13,33 +13,33 @@
   ],
   "language": "Language",
   "label": "An open-source organization",
-  "headline": "Connect intelligence.<br>Evolve systems.",
-  "intro": "From a model call to systems that keep doing real work. Open Agent Systems builds toward open foundations for the AI-native era.",
-  "introMore": "Connect models, agents, tools, data and compute so independent capabilities can work together and innovation can reach real use.",
-  "github": "GitHub organization",
+  "headline": "Open infrastructure<br><em>for AI agents.</em>",
+  "intro": "We want teams to run agents in their own environments, choose their models, control tool access and verify each result.",
+  "introMore": "Our first community release is in preparation.",
+  "github": "GitHub",
   "feedback": "Ideas & feedback",
-  "aboutTitle": "Make technical investment compound",
-  "aboutText": "As AI moves from answering questions to taking action, teams need reusable foundations, controlled costs and verifiable delivery. These are the outcomes we aim to support.",
+  "aboutTitle": "What can a team reuse?",
+  "aboutText": "Consider a failing test. Alongside the patch, a team could keep the environment configuration, test procedure and review record for the next task.",
   "areas": [
     [
-      "Delivery",
-      "Reduce repeated integration and environment setup so teams can focus on their work."
+      "Tool integrations",
+      "Keep existing tool interfaces when the model changes."
     ],
     [
-      "Economics",
-      "Connect model usage, task budgets and environment lifecycles to make costs visible."
+      "Resource estimates",
+      "Use call counts and run times to budget the next task."
     ],
     [
-      "Trust",
-      "Build permissions, execution evidence and result verification into workflows."
+      "Evidence",
+      "Store test commands and reports so a reviewer can reproduce the result."
     ],
     [
-      "Reuse",
-      "Share skills, knowledge, templates and practices while preserving choice and portability."
+      "Working methods",
+      "Turn proven procedures into reusable skills and templates."
     ]
   ],
-  "directionTitle": "From open components to a connected ecosystem",
-  "directionIntro": "We expect the work to move from individual tools toward connected systems. Each step should build on working software and lessons from its users.",
+  "directionTitle": "From components to collaboration",
+  "directionIntro": "Our first community release will focus on deployment, running a task and checking the result. Feedback will guide the four directions below.",
   "diagramTitle": "Long-term directions",
   "steps": [
     [
@@ -60,7 +60,7 @@
     ]
   ],
   "feedbackLoop": "Real use and community feedback inform every stage.",
-  "directionNote": "This diagram describes our intended direction, not a release schedule or a statement of completed capabilities. Work in these areas may overlap; priorities will follow actual needs and available contributions.",
+  "directionNote": "These are long-term goals. Each project will document its supported features when it ships.",
   "principlesTitle": "How we approach the work",
   "principles": [
     [
@@ -76,18 +76,18 @@
       "Be clear about what is available, what has been verified, and what is still being explored."
     ]
   ],
-  "joinTitle": "Participate",
-  "joinText": "Have a use case, an integration problem, or an idea for the ecosystem? Tell us what you’re trying to do, what is getting in the way, and what you’ve already tried.",
-  "joinNote": "Organization-level suggestions are welcome in the community repository’s Issues. Contributions to individual projects will be handled in their own repositories when they are published.",
-  "joinButton": "Open a community issue",
-  "footer": "Open foundations for the AI-native era.",
+  "joinTitle": "What would you delegate to an agent?",
+  "joinText": "Tell us where the task runs, when a person needs to step in and how you would decide the work is done.",
+  "joinNote": "Community issues are public. Please omit credentials, private code and personal data.",
+  "joinButton": "Share a use case",
+  "footer": "Open infrastructure for the agent era.",
   "source": "Website source",
   "community": "Community profile",
-  "architectureTitle": "The shared foundations of AI-native systems.",
-  "architectureIntro": "Start with application value. Coordinate intelligent execution. Ground it in knowledge and reusable assets, with governance and continuous improvement throughout.",
-  "architectureLabel": "OPEN SYSTEMS / CAPABILITY MAP",
-  "architectureNote": "Ecosystem plan and conceptual interaction. Intended capabilities and relationships, not shipped products or live telemetry.",
-  "architectureDownload": "Download architecture diagram (SVG)",
+  "architectureTitle": "Follow a task through the system",
+  "architectureIntro": "Pick a scenario to walk through the handoffs, or choose a capability to inspect its inputs, outputs and connections.",
+  "architectureLabel": "CAPABILITY MAP",
+  "architectureNote": "This map illustrates the proposed architecture and planned capabilities.",
+  "architectureDownload": "Download SVG",
   "architectureHint": "SELECTED DOMAIN",
   "architectureSupport": "Execution & operational support ↑",
   "architectureCompose": "Reusable capabilities ↑",
@@ -171,11 +171,11 @@
       "Bring shared capabilities into everyday development and validate them through real workflows."
     ]
   ],
-  "heroKicker": "OPEN AGENT SYSTEMS / OPEN SOURCE",
+  "heroKicker": "OPEN AGENT SYSTEMS",
   "heroSide": "Tools. Runtimes. Interfaces.",
   "visionLabel": "OUR VISION",
-  "visionTitle": "From individual capabilities to shared foundations.",
-  "visionText": "Developers should be able to choose models, compose capabilities and control execution. Teams should turn their work into reusable assets, while independent projects evolve together through open interfaces.",
+  "visionTitle": "What happens when you switch models?",
+  "visionText": "A team’s tools, permissions and acceptance tests should travel with the project. Our goal is to make them reusable across models and environments through open interfaces.",
   "exploreLabel": "Explore the target ecosystem",
   "exploreNote": "Concept exploration · Select a node to see its role",
   "exploreItems": [
@@ -240,46 +240,46 @@
   "ecosystemView": {
     "nodes": [
       [
-        "Models & inference",
+        "Models",
         "Choose and compose model access, proxies and inference services."
       ],
       [
-        "Agents & collaboration",
+        "Agents",
         "Coordinate tasks, delegation and human oversight across capabilities."
       ],
       [
-        "Tools & connections",
+        "Tools",
         "Connect external systems through tools, MCP and APIs to take action."
       ],
       [
-        "Knowledge & memory",
+        "Memory",
         "Ground tasks in knowledge and context while preserving useful experience."
       ],
       [
-        "Runtime & compute",
+        "Runtime",
         "Provide governed sandboxes, workspaces and scheduling across cloud and local environments."
       ],
       [
-        "Assets & distribution",
+        "Skills",
         "Version skills, prompts, workflows and templates for reuse across projects."
       ]
     ],
     "modes": [
       [
-        "Ecosystem",
+        "Overview",
         "OPEN COLLABORATION",
         "Six connected domains with shared governance, supporting development, operations and business automation.",
         [
           0,
           1,
           2,
-          4,
           3,
+          4,
           5
         ]
       ],
       [
-        "Task execution",
+        "Execution",
         "INTENT TO OUTCOME",
         "Models and knowledge inform planning. Agents use tools in controlled environments and produce verifiable outputs.",
         [
@@ -292,7 +292,7 @@
         ]
       ],
       [
-        "Capability reuse",
+        "Reuse",
         "OUTCOME TO REUSE",
         "Outputs become validated, versioned assets, then feed knowledge, tools and agents in future work.",
         [
@@ -500,7 +500,7 @@
     ],
     "detailTitle": "Explore the system",
     "detailText": "Choose a capability to explore how it works with the rest of the system, what it receives and what it produces.",
-    "legend": "Terracotta: selected · Blue-gray: connected",
+    "legend": "Blue indicates the selected capability, light blue indicates a connection.",
     "groups": [
       "APPLICATIONS",
       "ORCHESTRATION",
@@ -517,5 +517,6 @@
     "Previous",
     "Next",
     "CURRENT STAGE"
-  ]
+  ],
+  "explore": "Explore the map"
 }
