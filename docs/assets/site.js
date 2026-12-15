@@ -179,7 +179,9 @@ const menuToggle = document.querySelector('.menu-toggle');
 const mobileNavigation = matchMedia('(max-width:960px)');
 siteHeader.classList.add('nav-ready');
 menuToggle.hidden = false;
+let sectionWhenMenuOpened;
 function setMenuOpen(open, returnFocus = false) {
+  if (open) sectionWhenMenuOpened = currentLanguageSection();
   siteHeader.classList.toggle('menu-open', open);
   menuToggle.setAttribute('aria-expanded', String(open));
   menuToggle.querySelector('span').textContent = open ? menuToggle.dataset.closeLabel : menuToggle.dataset.openLabel;
@@ -202,9 +204,14 @@ siteHeader.addEventListener('focusout', event => {
   if (siteHeader.classList.contains('menu-open') && !siteHeader.contains(event.relatedTarget)) setMenuOpen(false);
 });
 
-// Keep the current section when switching language.
+// Keep the reader's section even if opening the mobile menu shifts the viewport.
+function currentLanguageSection() {
+  const active = document.querySelector('.header-nav [aria-current]');
+  const fromUrl = sectionLinks.find(link => link.hash === location.hash);
+  return active?.hash || fromUrl?.hash || '';
+}
 for (const link of document.querySelectorAll('.languages a')) {
   link.addEventListener('click', () => {
-    link.hash = document.querySelector('.header-nav [aria-current]')?.hash || '';
+    link.hash = siteHeader.classList.contains('menu-open') ? sectionWhenMenuOpened : currentLanguageSection();
   });
 }
