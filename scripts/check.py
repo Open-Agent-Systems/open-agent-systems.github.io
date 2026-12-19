@@ -37,7 +37,7 @@ for f,p in pages.items():
         if u.fragment: assert unquote(u.fragment) in pages[target].ids,(f,link)
 locales=[json.loads(f.read_text()) for f in (ROOT/'content').glob('*.json')]
 assert all(set(d)==set(locales[0]) for d in locales)
-assert all(len(d['areas'])==4 and len(d['principles'])==3 and len(d['steps'])==4 for d in locales)
+assert all(len(d['flow']) == 12 and len(d['flowDetails']) == 10 and len(d['principles'])==3 for d in locales)
 assert not any(re.search(r'\bOMA\b', f.read_text()) for f in DOCS.rglob('*.html'))
 print('[PASS] Local links, anchors, languages, page headings, image alt, and content scope')
 
@@ -60,29 +60,20 @@ print('[PASS] Chinese default, English and legacy Chinese paths, language metada
 
 
 for d in locales:
-    assert len(d['layers']) == 8
-    assert len(d['journeys']) == 3
-    assert all(all(0 <= i < len(d['layers']) for i in j[1]) for j in d['journeys'])
-    svg = DOCS / 'assets' / ('architecture.' + d['lang'] + '.svg')
-    text = ''.join(ET.parse(svg).getroot().itertext())
-    for layer in d['layers']:
-        assert layer[0] in text
-        assert all(label in text for label in layer[1])
-    assert d['architectureCommunity'] in text
-print('[PASS] SVG architecture exports contain every localized layer and capability')
-
-for d in locales:
-    eco = d['ecosystemView']
-    assert len(eco['nodes']) == 6 and len(eco['modes']) == 3
-    assert all(sorted(mode[3]) == list(range(6)) for mode in eco['modes'])
-print('[PASS] Ecosystem views each traverse all six valid capabilities')
-
-for d in locales:
-    assert len(d['capabilityInsights']) == len(d['layers'])
-    for i, info in enumerate(d['capabilityInsights']):
-        assert info[0] and info[1]
-        assert all(0 <= related < len(d['layers']) and related != i for related in info[2])
-    assert len(d['journeySteps']) == len(d['journeys'])
+    assert all(len(component) == 5 for component in d['flow'])
+    assert len(d['returnFlow']) == 9 and all(len(step) == 4 for step in d['returnFlow'])
+    assert len(d['scenarioAction']) == 3 and len(d['drafts']) == 2
+    assert len(d['examples']) == len(d['checks']) == len(d['layers']) == 8
+    assert len(d['dialogue']) == len(d['records']) == len(d['receipts']) == len(d['journeyHeadings']) == 3
+    for messages, steps, records, receipts in zip(d['dialogue'], d['journeySteps'], d['records'], d['receipts']):
+        assert len(messages) == len(steps) and all(len(pair) == 4 for pair in messages)
+        assert len(records) == 3 and all(len(row) == 3 for row in records)
+        assert len(receipts) == 2
+    assert len(d['reviews']) == 3 and all(len(review) == 8 for review in d['reviews'])
+    assert len(d['journeys']) == len(d['journeySteps']) == 3
     for journey, steps in zip(d['journeys'], d['journeySteps']):
-        assert all(step[0] in journey[1] and step[1] for step in steps)
-print('[PASS] Capability relationships and scenario steps reference valid domains')
+        assert journey[1] == [step[0] for step in steps]
+        assert all(len(step) == 5 and all(step[1:]) for step in steps)
+        assert all(0 <= index < len(d['layers']) for index in journey[1])
+    ET.parse(DOCS / 'assets' / ('architecture.' + d['lang'] + '.svg'))
+print('[PASS] Case study steps, capability links and architecture maps')

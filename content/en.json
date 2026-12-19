@@ -2,521 +2,856 @@
   "lang": "en",
   "path": "/en/",
   "name": "English",
-  "title": "Open Agent Systems · Open infrastructure for AI agents",
-  "description": "Explore an open approach to running AI agents in your own environment, from tool access and orchestration to verified results.",
+  "title": "Open Agent Systems · How people and agents work together",
+  "description": "Open Agent Systems builds open infrastructure for people to assemble agent teams, govern their work and share proven methods across organizations.",
   "skip": "Skip to content",
   "nav": [
     "Vision",
-    "Capabilities",
-    "Roadmap",
+    "Explore",
+    "Open collaboration",
     "Community"
   ],
   "language": "Language",
-  "label": "An open-source organization",
-  "headline": "Open infrastructure<br><em>for AI agents.</em>",
-  "intro": "We want teams to run agents in their own environments, choose their models, control tool access and verify each result.",
-  "introMore": "Our first community release is in preparation.",
+  "headline": "An agent team<br><em>of your own</em>",
+  "intro": "We want everyone to be able to build a team of agents, choose how they work together and teach them what matters over time.",
   "github": "GitHub",
-  "feedback": "Ideas & feedback",
-  "aboutTitle": "What can a team reuse?",
-  "aboutText": "Consider a failing test. Alongside the patch, a team could keep the environment configuration, test procedure and review record for the next task.",
-  "areas": [
-    [
-      "Tool integrations",
-      "Keep existing tool interfaces when the model changes."
-    ],
-    [
-      "Resource estimates",
-      "Use call counts and run times to budget the next task."
-    ],
-    [
-      "Evidence",
-      "Store test commands and reports so a reviewer can reproduce the result."
-    ],
-    [
-      "Working methods",
-      "Turn proven procedures into reusable skills and templates."
-    ]
-  ],
-  "directionTitle": "From components to collaboration",
-  "directionIntro": "Our first community release will focus on deployment, running a task and checking the result. Feedback will guide the four directions below.",
-  "diagramTitle": "Long-term directions",
-  "steps": [
-    [
-      "Useful foundations",
-      "Build model access, execution, asset management and verification around real needs. Each component should stand on its own."
-    ],
-    [
-      "Composable systems",
-      "Connect projects through clear interfaces and compatibility checks, linking tasks, identity, assets and evidence."
-    ],
-    [
-      "Cross-environment work",
-      "Explore collaboration across local, private-cloud, public-cloud and edge environments with explicit data and portability boundaries."
-    ],
-    [
-      "An evolving ecosystem",
-      "Explore trusted delegation and capability distribution across organizations, with improvements evaluated and reviewed before release."
-    ]
-  ],
-  "feedbackLoop": "Real use and community feedback inform every stage.",
-  "directionNote": "These are long-term goals. Each project will document its supported features when it ships.",
-  "principlesTitle": "How we approach the work",
+  "directionTitle": "What can travel between organizations?",
+  "directionIntro": "A second team wants to use the same review method. It needs the rules for comparing periods and checking results. The original spreadsheet and the analyst’s permissions should stay where they are.",
   "principles": [
     [
-      "Keep the boundaries clear",
-      "Prefer small, composable capabilities with understandable interfaces."
+      "Share the method",
+      "Package the rules, limits and counterexamples as a skill another team can test independently."
     ],
     [
-      "Make the work usable",
-      "Documentation, examples, and maintainability matter alongside implementation."
+      "Keep control local",
+      "Each organization chooses its models and runtime and authorizes tools through its own identity system."
     ],
     [
-      "Show what works",
-      "Be clear about what is available, what has been verified, and what is still being explored."
+      "Contribute a test case",
+      "A team can share a sanitized example that failed. Maintainers can improve the skill, and each team chooses when to upgrade."
     ]
   ],
-  "joinTitle": "What would you delegate to an agent?",
-  "joinText": "Tell us where the task runs, when a person needs to step in and how you would decide the work is done.",
-  "joinNote": "Community issues are public. Please omit credentials, private code and personal data.",
-  "joinButton": "Share a use case",
-  "footer": "Open infrastructure for the agent era.",
+  "joinTitle": "Share a handoff",
+  "joinText": "What did you delegate to an agent, and when did you need to step in? Share what you expected and what happened on GitHub to help us improve the design.",
+  "joinNote": "Issues are public. Please omit names, private data and credentials.",
+  "joinButton": "Share your experience on GitHub",
+  "footer": "Open infrastructure for agents to work together.",
   "source": "Website source",
   "community": "Community profile",
-  "architectureTitle": "Follow a task through the system",
-  "architectureIntro": "Pick a scenario to walk through the handoffs, or choose a capability to inspect its inputs, outputs and connections.",
-  "architectureLabel": "CAPABILITY MAP",
-  "architectureNote": "This map illustrates the proposed architecture and planned capabilities.",
-  "architectureDownload": "Download SVG",
-  "architectureHint": "SELECTED DOMAIN",
-  "architectureSupport": "Execution & operational support ↑",
-  "architectureCompose": "Reusable capabilities ↑",
-  "architectureCommunity": "Shared foundations",
-  "architectureCommunityItems": [
-    "Open interfaces",
-    "Compatibility checks",
-    "Community contribution"
-  ],
+  "architectureTitle": "Capabilities",
+  "architectureLabel": "COLLABORATION DEMO  /  SIMULATION",
+  "architectureNote": "This map illustrates the collaboration patterns we are exploring.",
+  "architectureDownload": "Download capability map",
+  "architectureCommunity": "Open collaboration · Shared methods, local permissions",
   "layers": [
     [
-      "Models & gateways",
+      "Shared workspace",
       [
-        "Model proxy",
-        "Routing & fallback",
-        "Quotas & metering"
+        "Conversations",
+        "Tasks",
+        "Files"
       ],
-      "Govern model access, traffic, credentials and costs while preserving choice of providers."
+      "Start on desktop, then quote a message, inspect a file, or approve a request from your phone."
     ],
     [
-      "Agent orchestration",
+      "Team coordination",
       [
-        "Task orchestration",
-        "Agent collaboration",
-        "Human oversight"
+        "Roles",
+        "Delegation",
+        "Dependencies"
       ],
-      "Coordinate planning, delegation and long-running work around explicit goals and acceptance criteria."
+      "Bring agents with different models and tools into one team. The lead divides the goal into tasks that can run in parallel."
     ],
     [
-      "Runtimes & sandboxes",
+      "Execution controls",
       [
-        "Execution isolation",
-        "Scheduling & recovery",
-        "Lifecycle governance"
+        "Redirect",
+        "Pause",
+        "Escalate"
       ],
-      "Provide controlled code, browser and desktop environments from provisioning to suspension, recovery and cleanup."
+      "Redirect one agent while others continue. When work stalls, the agent brings options to a person for a decision."
     ],
     [
-      "Context, state & knowledge",
+      "Review and rework",
       [
-        "Context engineering",
-        "Checkpoints",
-        "Memory & knowledge"
+        "Evidence",
+        "Dependencies",
+        "Revisions"
       ],
-      "Separate what a model sees from durable task facts, with traceable knowledge and bounded access."
+      "Trace a finding to its author, tool results, and files. Repeat only the affected task and its dependents."
     ],
     [
-      "AI assets & supply chain",
+      "Versioned releases",
       [
-        "Registry & discovery",
-        "Versioning & delivery",
-        "Provenance & dependencies"
+        "Candidates",
+        "Testing",
+        "Production"
       ],
-      "Make prompts, skills, tools, agents and environment templates verifiable, reusable and traceable."
+      "Try a candidate at a separate test endpoint. The release owner reviews results before promoting it."
     ],
     [
-      "Security & governance",
+      "Identity and access",
       [
-        "Identity & access",
-        "Policy & approval",
-        "Budgets & audit"
+        "Roles",
+        "Permissions",
+        "Approvals"
       ],
-      "Carry identity, permissions and budgets through calls and execution with explicit accountability."
+      "People can share an agent without sharing privileges. Configure credentials separately from the conversation."
     ],
     [
-      "Evaluation & improvement",
+      "Connected runtimes",
       [
-        "Traces & replay",
-        "Quality & cost",
-        "Validation & release"
+        "Local",
+        "Hosted",
+        "Isolation"
       ],
-      "Turn task evidence into diagnosis, evaluated changes and controlled releases."
+      "Keep existing agents where they run or host new ones in the cloud. Scope data and network access per session."
     ],
     [
-      "Developer experience",
+      "Skill distribution",
       [
-        "SDKs & CLIs",
-        "Debugging & delivery",
-        "Applied practice"
+        "Examples",
+        "Versions",
+        "Updates"
       ],
-      "Bring shared capabilities into everyday development and validate them through real workflows."
+      "Publish methods with examples, tool requirements, and limits. Teams test and select versions in their own environments."
     ]
   ],
-  "heroKicker": "OPEN AGENT SYSTEMS",
-  "heroSide": "Tools. Runtimes. Interfaces.",
-  "visionLabel": "OUR VISION",
-  "visionTitle": "What happens when you switch models?",
-  "visionText": "A team’s tools, permissions and acceptance tests should travel with the project. Our goal is to make them reusable across models and environments through open interfaces.",
-  "exploreLabel": "Explore the target ecosystem",
-  "exploreNote": "Concept exploration · Select a node to see its role",
-  "exploreItems": [
-    [
-      "Models",
-      "Connect different models so applications can choose and switch capabilities for the task."
-    ],
-    [
-      "Agents",
-      "Combine models, skills, and tools into execution units that can carry out tasks."
-    ],
-    [
-      "Tools",
-      "Bring external tools and data into intelligent systems through understandable interfaces."
-    ],
-    [
-      "Runtimes",
-      "Provide observable, manageable environments for intelligent execution."
-    ],
-    [
-      "Applications",
-      "Compose underlying capabilities into products developers and teams can actually use."
-    ]
-  ],
-  "directionHint": "Select a direction to explore the work",
+  "visionLabel": "VISION",
+  "visionTitle": "A team that spans systems",
+  "visionText": "Your research assistant, a colleague’s analysis agent and an internal review tool may all run in different systems. Bringing them together often means copying files, relaying instructions and tracking progress by hand.",
   "journeyLabel": "EXPLORE A TASK PATH",
   "journeys": [
     [
-      "Run a long task",
+      "Reconcile figures",
       [
-        0,
         1,
+        0,
         2,
-        3,
+        3
+      ],
+      "Start with the two sources."
+    ],
+    [
+      "Approve publication",
+      [
+        6,
         5,
+        3,
+        0
+      ],
+      "Check revision V2 and its permissions."
+    ],
+    [
+      "Share a skill",
+      [
+        7,
+        5,
+        4,
         6
       ],
-      "Access a model → orchestrate work → execute in isolation → persist state → verify results. Permissions and budgets constrain execution."
-    ],
-    [
-      "Publish a reusable skill",
-      [
-        4,
-        5,
-        6,
-        7
-      ],
-      "Develop and debug → evaluate → review access → publish a version. Turn an implementation into a discoverable, traceable asset."
-    ],
-    [
-      "Connect independent systems",
-      [
-        0,
-        1,
-        3,
-        4,
-        5
-      ],
-      "Discover capabilities → verify identity and access → delegate tasks → exchange state and results across explicit boundaries."
+      "Run three test cases."
     ]
   ],
-  "ecosystemView": {
-    "nodes": [
-      [
-        "Models",
-        "Choose and compose model access, proxies and inference services."
-      ],
-      [
-        "Agents",
-        "Coordinate tasks, delegation and human oversight across capabilities."
-      ],
-      [
-        "Tools",
-        "Connect external systems through tools, MCP and APIs to take action."
-      ],
-      [
-        "Memory",
-        "Ground tasks in knowledge and context while preserving useful experience."
-      ],
-      [
-        "Runtime",
-        "Provide governed sandboxes, workspaces and scheduling across cloud and local environments."
-      ],
-      [
-        "Skills",
-        "Version skills, prompts, workflows and templates for reuse across projects."
-      ]
-    ],
-    "modes": [
-      [
-        "Overview",
-        "OPEN COLLABORATION",
-        "Six connected domains with shared governance, supporting development, operations and business automation.",
-        [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ]
-      ],
-      [
-        "Execution",
-        "INTENT TO OUTCOME",
-        "Models and knowledge inform planning. Agents use tools in controlled environments and produce verifiable outputs.",
-        [
-          0,
-          3,
-          1,
-          2,
-          4,
-          5
-        ]
-      ],
-      [
-        "Reuse",
-        "OUTCOME TO REUSE",
-        "Outputs become validated, versioned assets, then feed knowledge, tools and agents in future work.",
-        [
-          4,
-          5,
-          3,
-          2,
-          1,
-          0
-        ]
-      ]
-    ],
-    "title": "OPEN ECOSYSTEM / SYSTEM COLLABORATION",
-    "apps": "APPLICATIONS / Development · Operations · Automation",
-    "governance": "SHARED GOVERNANCE",
-    "guards": "Identity & access · Security · Evaluation · Cost",
-    "note": "Concept demo · select a node, hover to explore connections",
-    "play": "Play motion",
-    "pause": "Pause motion",
-    "sceneTitles": [
-      "From one intent to coordinated work.",
-      "A clear path. A controlled execution.",
-      "Every outcome becomes a foundation."
-    ]
-  },
   "strategic": {
-    "outcome": "APPLICATION VALUE",
+    "outcome": "Shared workspace",
     "apps": [
-      "Software delivery",
-      "Intelligent operations",
-      "Business automation"
+      "Individuals",
+      "Teams",
+      "Organizations"
     ],
-    "left": "KNOWLEDGE & ASSETS",
-    "middle": "BUILD & OPERATE",
-    "right": "GOVERN & EVOLVE",
-    "base": "OPEN INTEROPERABILITY",
+    "base": "Interoperability",
     "baseItems": [
-      "Open interfaces",
-      "Capability contracts",
-      "Compatibility",
-      "Community"
+      "Model APIs",
+      "MCP tools",
+      "Skill packages",
+      "Agent connections"
     ],
-    "deployment": "CROSS-ENVIRONMENT VISION",
+    "deployment": "Workspace access",
     "environments": [
-      "Local",
-      "Private cloud",
-      "Public cloud",
-      "Edge"
+      "Web",
+      "Desktop",
+      "Mobile"
     ],
-    "relation": "Applications drive demand · Shared capabilities enable delivery · Evidence drives improvement"
+    "relation": ""
   },
   "capabilityInsights": [
     [
-      "Task type, model requirements and budget",
-      "Traceable model responses and usage",
+      "Project membership and sharing rules",
+      "One project history follows the team across devices.",
       [
         1,
-        5,
+        2
+      ]
+    ],
+    [
+      "A goal, team roles, and acceptance criteria",
+      "Each task has an owner, dependencies, and a deliverable.",
+      [
+        0,
+        2,
         6
       ]
     ],
     [
-      "Goals, acceptance criteria and available capabilities",
-      "Plans, delegation results and execution state",
+      "Which task to change and which to keep running",
+      "The team can trace the change without interrupting other work.",
       [
         0,
-        2,
+        1,
         3
       ]
     ],
     [
-      "Execution requests, environment templates and access scope",
-      "Results, workspace artifacts and recovery points",
+      "The failed step and reviewer feedback",
+      "Approved work stays intact and revisions can be compared.",
       [
-        1,
-        3,
-        5
-      ]
-    ],
-    [
-      "Task events, knowledge sources and access policies",
-      "Recoverable task facts and grounded context",
-      [
-        1,
         2,
-        4
-      ]
-    ],
-    [
-      "Skills, tools, templates and validation evidence",
-      "Discoverable, versioned capabilities and dependencies",
-      [
-        7,
-        5,
-        6
-      ]
-    ],
-    [
-      "Caller identity, action risk and resource budgets",
-      "Admission decisions, authorization boundaries and audit evidence",
-      [
-        0,
-        2,
-        4
-      ]
-    ],
-    [
-      "Traces, outcomes, cost and feedback",
-      "Evaluation findings and validated candidate improvements",
-      [
-        1,
         4,
         7
       ]
     ],
     [
-      "Use cases, shared capabilities and development configuration",
-      "Debuggable applications, integrations and deliverables",
+      "Candidate, baseline, and release criteria",
+      "Each release records the version, approver, and rollback target.",
+      [
+        5,
+        6,
+        3
+      ]
+    ],
+    [
+      "The requester and the tool they need",
+      "Sensitive actions have a defined scope and an approval record.",
+      [
+        4,
+        6,
+        7
+      ]
+    ],
+    [
+      "Runtime location, network boundaries, and resource limits",
+      "A shared view of execution status and usage.",
       [
         1,
-        4,
+        5,
+        4
+      ]
+    ],
+    [
+      "The method, examples, and required permissions",
+      "Teams reuse proven practices while retaining their own access policies.",
+      [
+        3,
+        5,
         6
       ]
     ]
   ],
   "explorerLabels": {
-    "input": "INPUT",
-    "output": "OUTPUT",
-    "related": "EXPLORE CONNECTIONS",
+    "input": "People define",
+    "output": "Team outcome",
+    "related": "Related features",
     "close": "Close details",
-    "reset": "Reset exploration",
-    "hint": "Select a capability for inputs and outputs, or follow the task steps.",
-    "context": "GOVERNANCE & VALIDATION THROUGHOUT",
-    "overview": "Architecture overview"
+    "reset": "Clear selection",
+    "context": "GOVERNANCE & VALIDATION THROUGHOUT"
   },
   "journeySteps": [
     [
       [
-        0,
-        "Access models"
+        1,
+        "Assign sources",
+        "Ask the researcher for the filing and the analyst for internal figures. Share only totals, dates and sources.",
+        "Lead agent",
+        "Both sources need a reporting period, a comparison period and a citation."
       ],
       [
-        1,
-        "Plan work"
+        0,
+        "Compare findings",
+        "Quote both findings in one thread and flag the difference between 12% and 8%.",
+        "Research agent",
+        "The current quarter agrees. The baselines differ."
       ],
       [
         2,
-        "Execute"
+        "Check baselines",
+        "Revenue grew 12% against the same quarter last year and 8% against the previous quarter. Both comparisons are valid.",
+        "Analyst",
+        "YoY (7.56 − 6.75) ÷ 6.75 = 12%. QoQ (7.56 − 7) ÷ 7 = 8%."
       ],
       [
         3,
-        "Persist state"
-      ],
+        "Review charts",
+        "Choose the comparison period for the summary and keep the other figure in the appendix.",
+        "Report owner",
+        "A period and source for each chart."
+      ]
+    ],
+    [
       [
         6,
-        "Verify results"
+        "Draft locally",
+        "Prepare a public summary inside the network, removing names and transaction details.",
+        "Analysis agent",
+        "Changes from the internal draft."
+      ],
+      [
+        5,
+        "Check access",
+        "Editors can preview the draft. Only the publisher can use the publishing tool.",
+        "Administrator",
+        "Tool permissions for both roles."
+      ],
+      [
+        3,
+        "Approve the draft",
+        "Verify each figure is cleared for publication and remove internal links.",
+        "Publisher",
+        "Approval tied to a specific revision."
+      ],
+      [
+        0,
+        "Hand off the draft",
+        "Send the redacted summary and version to the release owner.",
+        "Publishing agent",
+        "Public draft, version and change list."
       ]
     ],
     [
       [
         7,
-        "Develop"
+        "Write examples",
+        "Use fictional data for annual growth, quarterly growth and a missing baseline.",
+        "Skill author",
+        "Expected output for each example."
+      ],
+      [
+        5,
+        "Grant local access",
+        "Connect a read-only reporting tool with the new team’s credentials.",
+        "Local administrator",
+        "The data this team can read."
+      ],
+      [
+        4,
+        "Test the version",
+        "Check that a missing baseline triggers a request for clarification.",
+        "Maintainer",
+        "Actual and expected outputs for all three cases."
       ],
       [
         6,
-        "Evaluate"
-      ],
-      [
-        5,
-        "Review access"
-      ],
-      [
-        4,
-        "Publish"
-      ]
-    ],
-    [
-      [
-        4,
-        "Discover"
-      ],
-      [
-        5,
-        "Authorize"
-      ],
-      [
-        1,
-        "Delegate"
-      ],
-      [
-        3,
-        "Exchange state"
-      ],
-      [
-        0,
-        "Call models"
+        "Test missing data",
+        "Run a local report without last year’s baseline.",
+        "Analyst",
+        "Version, data scope and first review record."
       ]
     ]
   ],
   "iso": {
-    "heroLayers": [
-      "INTELLIGENT WORK",
-      "SHARED CAPABILITIES",
-      "RUNTIME FOUNDATIONS"
-    ],
-    "detailTitle": "Explore the system",
-    "detailText": "Choose a capability to explore how it works with the rest of the system, what it receives and what it produces.",
-    "legend": "Blue indicates the selected capability, light blue indicates a connection.",
-    "groups": [
-      "APPLICATIONS",
-      "ORCHESTRATION",
-      "MODELS & RUNTIME",
-      "KNOWLEDGE & ASSETS",
-      "GOVERNANCE"
-    ]
+    "detailTitle": "12% or 8%?",
+    "detailText": "The filing and the internal dashboard tell different stories. Choose a capability to see who checks the figures, who revises the draft and who signs off."
   },
   "matrixLabels": [
-    "APPLICATIONS",
-    "BUILD & EXECUTE",
-    "KNOWLEDGE & REUSE",
-    "CROSS-CUTTING",
+    "Assemble a team",
+    "Follow the work",
+    "Review and release",
+    "Reuse a method",
     "Previous",
     "Next",
-    "CURRENT STAGE"
+    "STEP"
   ],
-  "explore": "Explore the map"
+  "explore": "Explore our work",
+  "scenarioLabels": [
+    "Owner",
+    "Evidence"
+  ],
+  "mission": "Open Agent Systems is an open source organization building the infrastructure for these systems to work toward a shared goal. People should be able to reassign work, question a finding and switch tools without losing what the team has learned.",
+  "overviewIntro": "Who does what on a report?",
+  "flowIntro": "Inspect a component’s connections or follow a report request through public search, a private query or an access denial.",
+  "flow": [
+    [
+      "Workspace",
+      "Task intake",
+      "A member asks how revenue changed this quarter. The workspace keeps the request, sharing scope and acceptance criteria together for the next reviewer.",
+      "Quarter, metric and audience",
+      "R-42 · Include comparison periods"
+    ],
+    [
+      "Task planner",
+      "Control plane",
+      "Split the report into public and private tasks. Request access for each, then reconcile sources and dates by task ID.",
+      "R-42, caller and delivery criteria",
+      "Public R-42A · Private R-42B"
+    ],
+    [
+      "Research agent",
+      "Cloud runtime",
+      "Find this quarter and the same quarter last year in the filing. Keep the page number so reviewers can check units and dates.",
+      "Document search access and quarter",
+      "12% YoY with a page reference"
+    ],
+    [
+      "Analysis agent",
+      "Private runtime",
+      "Submit an aggregate query to the internal gateway. It checks fields and permissions. Only approved totals return to the coordinator.",
+      "Report access and aggregate query",
+      "8% QoQ with a query reference"
+    ],
+    [
+      "Approval",
+      "Human review",
+      "The owner checks both comparisons and selects a headline. Approval applies to one draft. Edited figures need another review.",
+      "Sources and a dated draft",
+      "Version, approver and timestamp"
+    ],
+    [
+      "Public filing",
+      "Document index",
+      "Return the public excerpt. In this example revenue was ¥7.56M this quarter and ¥6.75M a year earlier.",
+      "Filing, quarter and metric",
+      "Page 6 · 7.56 ÷ 6.75 − 1 = 12%"
+    ],
+    [
+      "Internal reports",
+      "MCP gateway",
+      "Only approved totals leave the network. Last quarter revenue was ¥7M. Customer names and individual transactions stay private.",
+      "Quarter, read-only grant and fields",
+      "Q-17 · 7.56 ÷ 7 − 1 = 8%"
+    ],
+    [
+      "API gateway",
+      "Intake",
+      "Validate the session, project and caller. Assign a trace ID and return the existing task on repeated submissions.",
+      "Project session and request ID",
+      "Task R-42 · Trace T-17"
+    ],
+    [
+      "Policy engine",
+      "Access",
+      "Check who requested the operation, its purpose and the requested fields. Transaction details require a separate grant.",
+      "Identity, tool and fields",
+      "Allow or deny · Policy P-3"
+    ],
+    [
+      "Evidence store",
+      "Provenance",
+      "Bind the public source and query reference to one draft. Reviewers can follow citations without copying transaction records.",
+      "Filing p. 6 · Query Q-17",
+      "Draft V2 · Two citations"
+    ],
+    [
+      "Dispatcher",
+      "Isolation",
+      "Route work to a cloud sandbox or a private worker according to data location. Each gets a scoped task and a temporary grant.",
+      "Authorized task and runtime constraints",
+      "Session, status and result reference"
+    ],
+    [
+      "Audit log",
+      "Events",
+      "Correlate dispatches, tool access and denials by trace ID. Record the policy version and outcome. Keep raw credentials and transactions local.",
+      "Trace ID, action and policy decision",
+      "Event history · T-17"
+    ]
+  ],
+  "flowDetails": [
+    "Reference architecture",
+    "Public filing",
+    "Private query",
+    "Back",
+    "Next",
+    "Input",
+    "Output",
+    "Explore capability",
+    "Replay",
+    "Example"
+  ],
+  "views": [
+    "Capabilities",
+    "Architecture",
+    "Collaboration"
+  ],
+  "examples": [
+    "A teammate opens R-42 on a phone and finds both sources in the original thread.",
+    "Research and analysis run in parallel. The summary waits for both sources.",
+    "Pause drafting when 12% and 8% conflict. Ask each agent for its comparison period.",
+    "Return an incorrect citation for correction while keeping the verified internal query.",
+    "Compare the draft and public copy for removed transaction details and matching totals.",
+    "Editors can read the draft. Only the release owner can approve that exact version.",
+    "A cloud worker reads public filings. A private worker queries totals with read-only access.",
+    "Share the method with examples for annual growth, quarterly growth and a missing baseline."
+  ],
+  "reviews": [
+    [
+      "You own the report. Which figure goes in the summary?",
+      "12% YoY",
+      "8% QoQ",
+      "The summary shows 12% year over year. The appendix retains 8% quarter over quarter.",
+      "The summary shows 8% quarter over quarter. The appendix retains 12% year over year.",
+      "Approve draft",
+      "Draft approved in this simulation. Both figures retain their periods and sources.",
+      "Choose again"
+    ],
+    [
+      "The editor can read the draft but cannot publish. What next?",
+      "Send to owner",
+      "Return to editor",
+      "The owner checks the approved version before publishing.",
+      "Add a redaction checklist and submit for review again.",
+      "Confirm",
+      "Decision recorded in this simulation.",
+      "Choose again"
+    ],
+    [
+      "Last year’s baseline is missing. How should the team proceed?",
+      "Request data",
+      "Use QoQ only",
+      "Pause annual growth calculations until the baseline arrives.",
+      "Keep 8% QoQ and mark annual growth as unavailable.",
+      "Confirm",
+      "Rule added to the simulated acceptance examples.",
+      "Choose again"
+    ]
+  ],
+  "returnFlow": [
+    [
+      "Evidence return",
+      "Filing excerpt and page",
+      "Check units and dates for ¥7.56M and ¥6.75M. Attach page 6 as the source.",
+      "12% YoY · Source checked"
+    ],
+    [
+      "Evidence return",
+      "Totals from Q-17",
+      "Check the periods for ¥7.56M and ¥7M. Remove transaction-level fields.",
+      "8% QoQ · Totals only"
+    ],
+    [
+      "Merge results",
+      "References from both tasks",
+      "Match the results by task ID. Keep both figures with their respective baselines for human review.",
+      "Draft · 12% YoY and 8% QoQ"
+    ],
+    [
+      "Access granted",
+      "Policy P-3",
+      "Pass only the approved fields to the dispatcher. Extra fields require another grant.",
+      "Read-only access scoped to this task"
+    ],
+    [
+      "Return reference",
+      "Status and source ID",
+      "Send the result reference to the orchestrator and release the session.",
+      "Completed with a source reference"
+    ],
+    [
+      "Access denied",
+      "Request for transaction details",
+      "The request exceeds the aggregate-only grant. Reject the call and return the reason to the orchestrator.",
+      "Denied · No transactions read"
+    ],
+    [
+      "Pause task",
+      "Policy denial",
+      "Pause the private request, preserve the public research and record the denial.",
+      "Waiting for a narrower scope or a grant"
+    ],
+    [
+      "Flag missing evidence",
+      "Policy version and denial",
+      "Mark the missing query explicitly. A missing result must never be treated as zero.",
+      "Incomplete draft · Private evidence missing"
+    ],
+    [
+      "Return for revision",
+      "Incomplete draft",
+      "The owner requests an aggregate-only query. The public evidence can be reused.",
+      "Revision required · Release withheld"
+    ]
+  ],
+  "drafts": [
+    "The approved summary leads with 12% year over year.",
+    "The approved summary leads with 8% quarter over quarter."
+  ],
+  "scenarioAction": [
+    "Review publication",
+    "Share the skill",
+    "Return to data review"
+  ],
+  "diagramLabels": [
+    "Overview",
+    "Denied access",
+    "Access & review",
+    "Control plane",
+    "Cloud",
+    "Operations",
+    "Private",
+    "Connections",
+    "Tasks & results",
+    "Policy & audit",
+    "Trace step",
+    "System overview",
+    "View details",
+    "Back to diagram"
+  ],
+  "capLabels": [
+    "All capabilities",
+    "Explore by goal",
+    "Open this step",
+    "Architecture node",
+    "Review check",
+    "Example output"
+  ],
+  "checks": [
+    "Can a teammate find the original files, task state and open questions from one message?",
+    "Can both checks run at once? Who holds the draft until they finish?",
+    "Can a request for baseline dates preserve the verified totals and references?",
+    "Which conclusions need another check after a citation changes?",
+    "Does the approved revision match the release? Can the previous version be located?",
+    "Can editors preview the draft while only the owner can publish it?",
+    "Does a private query return only approved totals and a query reference?",
+    "Can the receiving team run examples locally and ask for missing baselines?"
+  ],
+  "demoLabels": [
+    "View records",
+    "Restart",
+    "Revenue (¥ millions)",
+    "Access to the public draft",
+    "Test results",
+    "Original records for this task",
+    "This quarter",
+    "Year ago",
+    "Last quarter",
+    "Preview",
+    "Publish",
+    "Editor",
+    "Publisher",
+    "Allowed",
+    "Blocked"
+  ],
+  "dialogue": [
+    [
+      [
+        "Report owner",
+        "How much did revenue grow this quarter? I need a number for Monday.",
+        "Lead agent",
+        "I’ll ask research for the filing and analysis for the dashboard. Both need to cite their sources."
+      ],
+      [
+        "Research agent",
+        "Page 6 shows 12% growth on ¥7.56M in revenue.",
+        "Analysis agent",
+        "I also found ¥7.56M, but growth is 8%. My query is Q-17."
+      ],
+      [
+        "Report owner",
+        "Hold the draft. What period did each source use?",
+        "Analysis agent",
+        "The filing compares ¥6.75M a year earlier. The dashboard uses ¥7M last quarter."
+      ],
+      [
+        "Editor",
+        "Should the headline emphasize the annual trend or recent momentum?",
+        "Research agent",
+        "Both figures check out. Choose one for the summary and I’ll keep the other in the appendix."
+      ]
+    ],
+    [
+      [
+        "Editor",
+        "What needs to stay inside the network?",
+        "Analysis agent",
+        "I removed customer names, individual transactions and private links, keeping rates and comparison periods."
+      ],
+      [
+        "Editor",
+        "I can open the draft. Why can’t I publish?",
+        "Administrator",
+        "Your role allows preview. Only the release owner can approve a version and publish it."
+      ],
+      [
+        "Publisher",
+        "Check the public copy for internal links.",
+        "Review agent",
+        "V2 passed. Totals and periods match the internal version."
+      ],
+      [
+        "Publishing agent",
+        "The public draft is ready for review.",
+        "Editor",
+        "Send it to the owner, or return it to me for an itemized redaction record."
+      ]
+    ],
+    [
+      [
+        "Skill author",
+        "What can the next team take with them?",
+        "Maintainer",
+        "Rules and fictional examples. Raw reports, credentials and team lists stay here."
+      ],
+      [
+        "Local admin",
+        "The new reporting tool has read-only access to quarterly totals.",
+        "Analysis agent",
+        "Totals are available and transaction details are blocked as expected."
+      ],
+      [
+        "Maintainer",
+        "Run the candidate. What happens with a missing baseline?",
+        "Test agent",
+        "Both calculations passed. The missing baseline triggered a question instead of a fabricated rate."
+      ],
+      [
+        "Analyst",
+        "Our local run also lacks last year’s data. This quarter and last quarter are available.",
+        "Maintainer",
+        "Choose a rule. I’ll add it to the simulated test cases."
+      ]
+    ]
+  ],
+  "records": [
+    [
+      [
+        "Filing",
+        "Page 6",
+        "Prior year ¥6.75M"
+      ],
+      [
+        "Dashboard",
+        "Q-17",
+        "Prior quarter ¥7M"
+      ],
+      [
+        "This quarter",
+        "Both sources",
+        "¥7.56M"
+      ]
+    ],
+    [
+      [
+        "Internal V1",
+        "Names and transactions",
+        "Private"
+      ],
+      [
+        "Public V2",
+        "Totals and dates",
+        "Preview"
+      ],
+      [
+        "Publish tool",
+        "Release access",
+        "Owner only"
+      ]
+    ],
+    [
+      [
+        "YoY",
+        "7.56 ÷ 6.75 − 1",
+        "12%"
+      ],
+      [
+        "QoQ",
+        "7.56 ÷ 7 − 1",
+        "8%"
+      ],
+      [
+        "No baseline",
+        "Prior year missing",
+        "Ask for review"
+      ]
+    ]
+  ],
+  "receipts": [
+    [
+      "Summary · 12% YoY",
+      "Summary · 8% QoQ"
+    ],
+    [
+      "V2 sent to owner",
+      "V2 returned for edits"
+    ],
+    [
+      "Awaiting baseline",
+      "QoQ only · 8%"
+    ]
+  ],
+  "journeyHeadings": [
+    [
+      "One report, two growth rates",
+      "The filing says revenue grew 12%. The dashboard says 8%. It’s almost time for Monday’s review, and the summary is still blank."
+    ],
+    [
+      "Who can publish the draft?",
+      "The editor has a summary ready. Which details can leave the organization, and who can release it?"
+    ],
+    [
+      "Handing the method to another team",
+      "A colleague wants to reuse the checks with a different data source. What happens when last year’s figures are missing?"
+    ]
+  ],
+  "collaboration": {
+    "heading": "Software delivery",
+    "intro": "Follow a change from the initial request through review, rework and release.",
+    "legend": [
+      "Delivery",
+      "Feedback"
+    ],
+    "more": "More examples",
+    "links": [
+      "Assign",
+      "Start",
+      "Review",
+      "Test",
+      "Findings",
+      "Results",
+      "Accept",
+      "Release feedback",
+      "Iterate",
+      "Revise"
+    ],
+    "nodes": [
+      [
+        "Requirements",
+        "Context and goals",
+        "The team collects relevant discussions, constraints and reproduction steps before assigning the work."
+      ],
+      [
+        "Project task",
+        "Owner and criteria",
+        "The owner sets acceptance criteria. A coding agent works in isolation and sends the same revision for review and testing."
+      ],
+      [
+        "Implementation",
+        "Plan and changes",
+        "The coding agent sends the plan and patch to an independent reviewer and a test environment."
+      ],
+      [
+        "Peer review",
+        "Risks and findings",
+        "The reviewer checks the patch against the request and flags specific files and risks."
+      ],
+      [
+        "Verification",
+        "Sandbox and tests",
+        "The test agent attaches results, failure logs and reproduction steps to the revision."
+      ],
+      [
+        "Human sign-off",
+        "Accept or return",
+        "The owner checks both reports and either accepts the change or returns it to the task with comments."
+      ],
+      [
+        "Release",
+        "Version and notes",
+        "The publisher checks the approved revision, posts release notes and shares the version with operations."
+      ],
+      [
+        "Operations",
+        "Logs and feedback",
+        "The team links incidents and user feedback to a release and turns open issues into new requirements."
+      ]
+    ]
+  }
 }

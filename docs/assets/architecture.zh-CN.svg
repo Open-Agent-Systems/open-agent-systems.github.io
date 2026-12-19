@@ -1,63 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1160" viewBox="0 0 1600 1160" role="img" aria-labelledby="title desc">
-<title id="title">跟着任务，探索系统</title>
-<desc id="desc">目标架构示意，展示规划中的能力与协作关系。</desc>
-<rect width="1600" height="1160" fill="#f5f9ff"/><style>text{font-family:Arial,"PingFang SC",sans-serif;fill:#0b203b}</style>
-<text x="60" y="60" style="fill:#1358c0" font-weight="400" font-size="18">OPEN AGENT SYSTEMS / SYSTEM ARCHITECTURE</text>
-<text x="60" y="120" style="fill:#0b203b" font-weight="600" font-size="34">跟着任务，探索系统</text>
-<text x="60" y="195" style="fill:#0b203b" font-weight="400" font-size="18">应用与业务价值</text>
-<text x="420" y="195" style="fill:#0b203b" font-weight="400" font-size="22">研发交付</text>
-<text x="780" y="195" style="fill:#0b203b" font-weight="400" font-size="22">智能运维</text>
-<text x="1140" y="195" style="fill:#0b203b" font-weight="400" font-size="22">业务自动化</text>
-<path d="M60 245H1540" stroke="#b8cee6"/>
-<text x="60" y="292" style="fill:#1358c0" font-weight="400" font-size="16">面向应用</text>
-<text x="390.0" y="292" style="fill:#0b203b" font-weight="600" font-size="20">08 / 开发体验与应用</text>
-<text x="390.0" y="325" style="fill:#0b203b" font-weight="400" font-size="16">SDK 与 CLI</text>
-<text x="390.0" y="349" style="fill:#0b203b" font-weight="400" font-size="16">调试与交付</text>
-<text x="390.0" y="373" style="fill:#0b203b" font-weight="400" font-size="16">场景实践</text>
-<path d="M60 420H1540" stroke="#b8cee6"/>
-<text x="60" y="467" style="fill:#1358c0" font-weight="400" font-size="16">构建与执行</text>
-<text x="390.0" y="467" style="fill:#0b203b" font-weight="600" font-size="20">01 / 模型服务与网关</text>
-<text x="390.0" y="500" style="fill:#0b203b" font-weight="400" font-size="16">模型代理</text>
-<text x="390.0" y="524" style="fill:#0b203b" font-weight="400" font-size="16">路由与降级</text>
-<text x="390.0" y="548" style="fill:#0b203b" font-weight="400" font-size="16">配额与计量</text>
-<text x="763.3333333333333" y="467" style="fill:#0b203b" font-weight="600" font-size="20">02 / 智能体构建与协作</text>
-<text x="763.3333333333333" y="500" style="fill:#0b203b" font-weight="400" font-size="16">任务编排</text>
-<text x="763.3333333333333" y="524" style="fill:#0b203b" font-weight="400" font-size="16">多智能体协作</text>
-<text x="763.3333333333333" y="548" style="fill:#0b203b" font-weight="400" font-size="16">人工介入</text>
-<text x="1136.6666666666665" y="467" style="fill:#0b203b" font-weight="600" font-size="20">03 / 运行环境与沙箱</text>
-<text x="1136.6666666666665" y="500" style="fill:#0b203b" font-weight="400" font-size="16">环境隔离</text>
-<text x="1136.6666666666665" y="524" style="fill:#0b203b" font-weight="400" font-size="16">调度与恢复</text>
-<text x="1136.6666666666665" y="548" style="fill:#0b203b" font-weight="400" font-size="16">生命周期治理</text>
-<path d="M60 595H1540" stroke="#b8cee6"/>
-<text x="60" y="642" style="fill:#1358c0" font-weight="400" font-size="16">知识与复用</text>
-<text x="390.0" y="642" style="fill:#0b203b" font-weight="600" font-size="20">04 / 上下文、状态与知识</text>
-<text x="390.0" y="675" style="fill:#0b203b" font-weight="400" font-size="16">上下文工程</text>
-<text x="390.0" y="699" style="fill:#0b203b" font-weight="400" font-size="16">任务检查点</text>
-<text x="390.0" y="723" style="fill:#0b203b" font-weight="400" font-size="16">记忆与知识</text>
-<text x="950.0" y="642" style="fill:#0b203b" font-weight="600" font-size="20">05 / AI 资产与供应链</text>
-<text x="950.0" y="675" style="fill:#0b203b" font-weight="400" font-size="16">注册与发现</text>
-<text x="950.0" y="699" style="fill:#0b203b" font-weight="400" font-size="16">版本与分发</text>
-<text x="950.0" y="723" style="fill:#0b203b" font-weight="400" font-size="16">来源与依赖</text>
-<path d="M60 770H1540" stroke="#b8cee6"/>
-<text x="60" y="817" style="fill:#1358c0" font-weight="400" font-size="16">贯穿全程</text>
-<text x="390.0" y="817" style="fill:#0b203b" font-weight="600" font-size="20">06 / 安全与治理</text>
-<text x="390.0" y="850" style="fill:#0b203b" font-weight="400" font-size="16">身份与授权</text>
-<text x="390.0" y="874" style="fill:#0b203b" font-weight="400" font-size="16">策略与审批</text>
-<text x="390.0" y="898" style="fill:#0b203b" font-weight="400" font-size="16">预算与审计</text>
-<text x="950.0" y="817" style="fill:#0b203b" font-weight="600" font-size="20">07 / 评测与持续优化</text>
-<text x="950.0" y="850" style="fill:#0b203b" font-weight="400" font-size="16">轨迹与回放</text>
-<text x="950.0" y="874" style="fill:#0b203b" font-weight="400" font-size="16">质量与成本</text>
-<text x="950.0" y="898" style="fill:#0b203b" font-weight="400" font-size="16">验证与发布</text>
-<text x="60" y="990" style="fill:#0b203b" font-weight="400" font-size="18">开放互操作基础</text>
-<text x="430" y="990" style="fill:#0b203b" font-weight="400" font-size="17">开放接口</text>
-<text x="700" y="990" style="fill:#0b203b" font-weight="400" font-size="17">能力描述</text>
-<text x="970" y="990" style="fill:#0b203b" font-weight="400" font-size="17">兼容性验证</text>
-<text x="1240" y="990" style="fill:#0b203b" font-weight="400" font-size="17">社区共建</text>
-<text x="60" y="1045" style="fill:#1358c0" font-weight="400" font-size="16">跨环境运行愿景</text>
-<text x="450" y="1045" style="fill:#0b203b" font-weight="400" font-size="17">本地</text>
-<text x="700" y="1045" style="fill:#0b203b" font-weight="400" font-size="17">私有云</text>
-<text x="950" y="1045" style="fill:#0b203b" font-weight="400" font-size="17">公有云</text>
-<text x="1200" y="1045" style="fill:#0b203b" font-weight="400" font-size="17">边缘</text>
-<text x="60" y="1090" style="fill:#0b203b" font-weight="400" font-size="14">共同基础</text>
-<text x="60" y="1130" style="fill:#1358c0" font-weight="400" font-size="16">目标架构示意，展示规划中的能力与协作关系。</text>
+<title id="title">能力全景</title>
+<desc id="desc">这张图展示了我们正在探索的协作方式。</desc>
+<rect width="1600" height="1160" fill="#f8f8f6"/><style>text{font-family:Arial,"PingFang SC",sans-serif;fill:#191918}</style>
+<text x="60" y="60" style="fill:#292927" font-weight="400" font-size="18">OPEN AGENT SYSTEMS / CAPABILITY MAP</text>
+<text x="60" y="120" style="fill:#191918" font-weight="600" font-size="34">能力全景</text>
+<text x="60" y="195" style="fill:#191918" font-weight="400" font-size="18">个人与团队的工作空间</text>
+<text x="420" y="195" style="fill:#191918" font-weight="400" font-size="22">个人</text>
+<text x="780" y="195" style="fill:#191918" font-weight="400" font-size="22">团队</text>
+<text x="1140" y="195" style="fill:#191918" font-weight="400" font-size="22">组织</text>
+<path d="M60 245H1540" stroke="#d9d9d5"/>
+<text x="60" y="292" style="fill:#292927" font-weight="400" font-size="16">组建团队</text>
+<text x="390.0" y="292" style="fill:#191918" font-weight="600" font-size="20">01 / 跨端工作空间</text>
+<text x="390.0" y="325" style="fill:#191918" font-weight="400" font-size="16">会话</text>
+<text x="390.0" y="349" style="fill:#191918" font-weight="400" font-size="16">任务</text>
+<text x="390.0" y="373" style="fill:#191918" font-weight="400" font-size="16">文件</text>
+<text x="950.0" y="292" style="fill:#191918" font-weight="600" font-size="20">02 / 团队与分工</text>
+<text x="950.0" y="325" style="fill:#191918" font-weight="400" font-size="16">角色</text>
+<text x="950.0" y="349" style="fill:#191918" font-weight="400" font-size="16">委派</text>
+<text x="950.0" y="373" style="fill:#191918" font-weight="400" font-size="16">依赖</text>
+<path d="M60 420H1540" stroke="#d9d9d5"/>
+<text x="60" y="467" style="fill:#292927" font-weight="400" font-size="16">跟进工作</text>
+<text x="390.0" y="467" style="fill:#191918" font-weight="600" font-size="20">03 / 执行干预</text>
+<text x="390.0" y="500" style="fill:#191918" font-weight="400" font-size="16">补充要求</text>
+<text x="390.0" y="524" style="fill:#191918" font-weight="400" font-size="16">单独暂停</text>
+<text x="390.0" y="548" style="fill:#191918" font-weight="400" font-size="16">主动提醒</text>
+<text x="950.0" y="467" style="fill:#191918" font-weight="600" font-size="20">04 / 验收与返工</text>
+<text x="950.0" y="500" style="fill:#191918" font-weight="400" font-size="16">工具记录</text>
+<text x="950.0" y="524" style="fill:#191918" font-weight="400" font-size="16">任务依赖</text>
+<text x="950.0" y="548" style="fill:#191918" font-weight="400" font-size="16">版本对比</text>
+<path d="M60 595H1540" stroke="#d9d9d5"/>
+<text x="60" y="642" style="fill:#292927" font-weight="400" font-size="16">审核发布</text>
+<text x="390.0" y="642" style="fill:#191918" font-weight="600" font-size="20">05 / 版本与发布</text>
+<text x="390.0" y="675" style="fill:#191918" font-weight="400" font-size="16">候选版本</text>
+<text x="390.0" y="699" style="fill:#191918" font-weight="400" font-size="16">测试入口</text>
+<text x="390.0" y="723" style="fill:#191918" font-weight="400" font-size="16">生产入口</text>
+<text x="950.0" y="642" style="fill:#191918" font-weight="600" font-size="20">06 / 身份与授权</text>
+<text x="950.0" y="675" style="fill:#191918" font-weight="400" font-size="16">组织身份</text>
+<text x="950.0" y="699" style="fill:#191918" font-weight="400" font-size="16">工具权限</text>
+<text x="950.0" y="723" style="fill:#191918" font-weight="400" font-size="16">人工审批</text>
+<path d="M60 770H1540" stroke="#d9d9d5"/>
+<text x="60" y="817" style="fill:#292927" font-weight="400" font-size="16">复用方法</text>
+<text x="390.0" y="817" style="fill:#191918" font-weight="600" font-size="20">07 / 接入与托管</text>
+<text x="390.0" y="850" style="fill:#191918" font-weight="400" font-size="16">本地接入</text>
+<text x="390.0" y="874" style="fill:#191918" font-weight="400" font-size="16">云端托管</text>
+<text x="390.0" y="898" style="fill:#191918" font-weight="400" font-size="16">会话隔离</text>
+<text x="950.0" y="817" style="fill:#191918" font-weight="600" font-size="20">08 / 技能与分发</text>
+<text x="950.0" y="850" style="fill:#191918" font-weight="400" font-size="16">技能模板</text>
+<text x="950.0" y="874" style="fill:#191918" font-weight="400" font-size="16">版本管理</text>
+<text x="950.0" y="898" style="fill:#191918" font-weight="400" font-size="16">按需更新</text>
+<text x="60" y="990" style="fill:#191918" font-weight="400" font-size="18">互操作接口</text>
+<text x="430" y="990" style="fill:#191918" font-weight="400" font-size="17">模型接口</text>
+<text x="700" y="990" style="fill:#191918" font-weight="400" font-size="17">MCP 工具</text>
+<text x="970" y="990" style="fill:#191918" font-weight="400" font-size="17">技能包</text>
+<text x="1240" y="990" style="fill:#191918" font-weight="400" font-size="17">智能体接入</text>
+<text x="60" y="1045" style="fill:#292927" font-weight="400" font-size="16">工作入口</text>
+<text x="450" y="1045" style="fill:#191918" font-weight="400" font-size="17">网页</text>
+<text x="700" y="1045" style="fill:#191918" font-weight="400" font-size="17">桌面端</text>
+<text x="950" y="1045" style="fill:#191918" font-weight="400" font-size="17">移动端</text>
+<text x="60" y="1090" style="fill:#191918" font-weight="400" font-size="14">开放协作 · 方法共享，授权独立</text>
+<text x="60" y="1130" style="fill:#292927" font-weight="400" font-size="16">这张图展示了我们正在探索的协作方式。</text>
 </svg>

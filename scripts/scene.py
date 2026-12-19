@@ -1,6 +1,7 @@
 """Shared semantic artwork for the website and downloadable capability map."""
 MAP_POSITIONS = [(16,43),(48,43),(78,43),(32,77),(60,77),(52,12),(87,77),(15,12)]
 HERO_POSITIONS = [(15,36),(50,16),(85,36),(15,79),(50,96),(85,79)]
+PRODUCT_GROUPS = ((0, 1), (2, 3), (4, 5), (6, 7))
 HERO_HEIGHT = 456
 HERO_NODE_OFFSET = 38
 
@@ -42,35 +43,19 @@ def scene_art(hero=False):
 
 
 def balanced_hero_art():
-    """Draw a layered hub and six buttons on the same grid as the signal paths."""
-    parts = ['''<defs>
-      <linearGradient id="face" x2="0.25" y2="1">
-        <stop stop-color="#205599"/><stop offset="1" stop-color="#0b1e45"/>
-      </linearGradient>
-      <linearGradient id="rim">
-        <stop stop-color="#1672f9"/><stop offset=".5" stop-color="#73f9ff"/><stop offset="1" stop-color="#1962f6"/>
-      </linearGradient>
-      <pattern id="mesh" width="56" height="28" patternUnits="userSpaceOnUse">
-        <path d="M0 0L56 28M56 0L0 28" fill="none" stroke="#4883cb" opacity=".25"/>
-      </pattern>
-      <radialGradient id="fade"><stop offset=".35" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
-      <mask id="falloff"><rect width="600" height="456" fill="url(#fade)"/></mask>
-    </defs>
-    <rect width="600" height="456" fill="url(#mesh)" mask="url(#falloff)"/>
-    <path fill="none" stroke="#346094" stroke-dasharray="4 8" d="M90 126 300 35 510 126V322L300 400 90 322Z"/>
-    <g class="hero-center" transform="translate(300 214)">''']
-    for offset in (40,20,0):
-        parts.append(f'''<g transform="translate(0 {offset})">
-          <path d="M-116 0v9l58 51H58l58-51V0L58 51H-58Z" fill="url(#rim)" opacity=".85"/>
-          <path d="M-116 0-58-51H58L116 0 58 51H-58Z" fill="url(#face)" stroke="#61dcff" stroke-width="1.4"/>
-          <path d="M-100 0-50-44H50L100 0 50 44H-50Z" fill="none" stroke="#438ed4"/>
-        </g>''')
-    parts.append('''<image href="/assets/oas-wordmark-symbol.svg" width="94" height="94"
-      transform="scale(1 .67) rotate(-23) translate(-47 -47)"/></g>''')
+    """Fine orbital lines frame the shared team mark."""
+    parts = ['<defs><linearGradient id="spectrum" x2="1" y2=".35">'
+             '<stop stop-color="#656561"/><stop offset=".5" stop-color="#666664"/>'
+             '<stop offset="1" stop-color="#444441"/></linearGradient></defs>'
+             '<g transform="translate(300 228)"><g class="orbits" fill="none">']
+    for i in range(44):
+        parts.append(f'<ellipse rx="170" ry="83" transform="rotate({i*4}) translate({i-22} 0)"/>')
+    parts.append('</g></g><g class="hero-center"><circle cx="300" cy="228" r="62" fill="#ffffff"/>'
+                 '<image href="/assets/oas-wordmark-symbol.svg" x="257" y="185" width="86" height="86"/></g>')
     for i, ((px,py),kind) in enumerate(zip(HERO_POSITIONS,['model','agent','tools','knowledge','sandbox','assets'])):
         x,y=px*6,py*HERO_HEIGHT/100-HERO_NODE_OFFSET
         parts.append(f'''<g class="scene-object" data-object="{i}">
-          <circle class="node-face" cx="{x}" cy="{y}" r="26" fill="url(#face)"/>
+          <circle class="node-face" cx="{x}" cy="{y}" r="26" fill="#ffffff"/>
           {symbol(kind,x,y)}
         </g>''')
     return ''.join(parts)
